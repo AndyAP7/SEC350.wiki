@@ -13,3 +13,18 @@
 * commit
 * save
 * exit
+
+## Creating drop in file
+* module(load="imudp")
+input(type="imudp" port="514" ruleset="RemoteDevice")
+template(name="DynFile" type="string"
+	string="/var/log/remote-syslog/%HOSTNAME%/%$YEAR%.%$MONTH%.%$DAY%.%PROGRAMNAME%.log"
+)
+ruleset(name="RemoteDevice"){
+	action(type="omfile" dynaFile="DynFile")
+}
+
+## Logging authpriv logs
+* set system syslog host 172.16.50.5 facility authpriv level info
+* commit
+* save
